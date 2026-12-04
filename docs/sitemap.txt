@@ -1,0 +1,12 @@
+https://cfis.github.io/ibmpc/
+https://cfis.github.io/ibmpc/part1-install-serial-card/
+https://cfis.github.io/ibmpc/part10-3com-nic/
+https://cfis.github.io/ibmpc/part2-serial-connection/
+https://cfis.github.io/ibmpc/part3-text-receiver/
+https://cfis.github.io/ibmpc/part4-kermit/
+https://cfis.github.io/ibmpc/part5-binary-receiver/
+https://cfis.github.io/ibmpc/part6-mskermit/
+https://cfis.github.io/ibmpc/part7-debugging/
+https://cfis.github.io/ibmpc/part8-next-steps/
+https://cfis.github.io/ibmpc/part9-tcp-ip/
+https://cfis.github.io/ibmpc/resources/

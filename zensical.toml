@@ -1,6 +1,6 @@
 [project]
 site_name = "IBM PC File Recovery Project"
-site_url = "https://cfis.github.io/ibmpc/"
+site_url = "https://ibmpc.savagexi.com/"
 site_description = "A journey to transfer files from a 1981 IBM PC to a modern laptop"
 site_author = "cfis"
 repo_url = "https://github.com/cfis/ibmpc"

@@ -6,7 +6,7 @@ My mom used an original IBM PC 5150 throughout the 1980s to write several unpubl
 
 This repo documents my attempt at copying files from the IBM PC to my laptop. It includes extensive documentation and some useful GW-BASIC programs.
  
-To keep reading goto https://cfis.github.io/ibmpc/
+To keep reading goto https://ibmpc.savagexi.com/
 
 ## License
 

@@ -147,15 +147,18 @@ Connected and logged in successfully with anonymous FTP.
 
 ## The Networking Problem: Local Traffic Blocked
 
-While the PC can reach the internet (FTP to Brown University works), the PC and laptop **cannot communicate with each other**. Symptoms:
+!!! note "This was specific to one network"
+    This section describes the network at my mom's house, where I first set up the PC. At my own house the PC and laptop communicate without any problem. See [Solved: A Different Network](#solved-a-different-network).
+
+While the PC could reach the internet (FTP to Brown University worked), the PC and laptop **could not communicate with each other**. Symptoms:
 
 - Laptop cannot ping the PC (10.0.0.201)
 - PC cannot connect to FTP server on the laptop
 - FTPSRV on the PC accepts TCP connections from the laptop, but no data flows (hangs after "Connected")
 
-### Root Cause
+### Likely Cause
 
-The Xfinity router appears to be isolating devices — preventing direct communication between clients on the network. This is common with consumer routers as a security feature. The WiFi extender connects to the router wirelessly, and the PC is on the extender's wired port. The router treats them as separate clients and blocks traffic between them.
+The Xfinity router appeared to be isolating devices — preventing direct communication between clients on the network. This is common with consumer routers as a security feature. The WiFi extender connected to the router wirelessly, and the PC was on the extender's wired port.
 
 ### Workaround: Direct Ethernet Connection
 
@@ -177,14 +180,34 @@ Setup:
    FTP -port 2121 10.0.0.100
    ```
 
-### Outstanding Issue
+## Solved: A Different Network
 
-The preferred setup is to use the WiFi extender so the PC has internet access (for future use) and can also communicate with the laptop. This requires either:
+I later moved the PC to my house and plugged it into a regular Ethernet switch. There it works fine: the PC and laptop can talk to each other. It worked with a Netgear Orbi router, and it works with the TP-Link Omada router and switches that replaced it. So the problem was the network at my mom's house and not the 3C509B, the packet driver or mTCP.
 
-1. Disabling client isolation on the Xfinity router (unable to find this setting in the Xfinity app)
-2. Using a small Ethernet switch so both the PC and laptop are on the wired side of the extender
-3. Continuing with the direct Ethernet connection as a workaround
+The switch reports the link as 10 Mb/s half duplex, which is fine for this card. A modern 2.5 Gb/s switch still negotiates down to it.
 
----
+### Copying the Files
 
-**Next:** Transfer files off the IBM PC and investigate the Xfinity router isolation issue.
+With the network working, copying files off the PC is simple. On the PC, load the packet driver, get an address and start the FTP server:
+
+```
+3C509 0x60
+SET MTCPCFG=C:\BAS\MTCP.CFG
+DHCP
+FTPSRV
+```
+
+`DHCP` prints the address it was assigned. On the laptop, connect to that address with an FTP client, such as FileZilla, using these settings:
+
+- User `anonymous`, with any email address as the password
+- Plain FTP, without encryption
+- Passive mode
+- Binary transfers, so files are not altered
+- One transfer at a time, to go easy on the 8088
+
+The hard drive shows up as the `DRIVE_C` directory.
+
+!!! tip "No Answer to Ping"
+    The PC only answers pings while an mTCP program is running. At the DOS prompt nothing is listening, so a ping timeout does not mean the network is broken.
+
+I have now copied everything I needed from the PC.

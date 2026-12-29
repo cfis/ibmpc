@@ -89,14 +89,8 @@ So my plan was:
 | 7 | [Debugging](part7-debugging.md) | Diagnosing the line driver failure with loopback tests |
 | 8 | [Next Steps](part8-next-steps.md) | Checking the -12V rail and fixing the PSU |
 | 9 | [TCP/IP](part9-tcp-ip.md) | Transferring NIC and mTCP files via serial |
-| 10 | [3COM NIC](part10-3com-nic.md) | Installing and configuring the 3COM 3C509B |
+| 10 | [3COM NIC](part10-3com-nic.md) | Installing the 3COM 3C509B and copying the files over FTP |
 
 ## Current Status
 
-**Working:** Laptop -> PC file transfer at 4800 baud (185 KB in ~7 minutes)
-
-**Blocked:** PC -> laptop transfer fails due to line driver or PSU issue
-
-**New Approach:** Switching to TCP/IP networking with a 3COM NIC and mTCP
-
-
+Done! The files are off the IBM PC. Copying them over the serial port never worked because the PC could not transmit. What worked was TCP/IP: a 3COM network card in the PC, mTCP's FTP server, and an FTP client on the laptop. See [Part 10](part10-3com-nic.md#solved-a-different-network).
